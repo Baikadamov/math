@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>3D Цилиндр — Формулалар және Тест</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #dfe9f3, #f9f9f9);
+        }
+
+        #viewer {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+
+        .card {
+            border-radius: 12px;
+        }
+
+        input {
+            max-width: 180px;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-family: "Courier New";
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid py-4">
+    <div class="row g-4">
+
+        <!-- LEFT: 3D VIEW -->
+        <div class="col-lg-6">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white text-center">
+                    <h5 class="my-1">3D Цилиндр Моделі</h5>
+                </div>
+                <div class="card-body p-0" style="height: 600px;">
+                    <div id="viewer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-lg-6">
+
+            <!-- INFO BLOCK -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="my-1">Цилиндр туралы ақпарат</h5>
+                </div>
+                <div class="card-body">
+
+                    <p><b>Цилиндр</b> — тік төртбұрышты бір қабырғасы
+                        айналасында айналдырғанда пайда болатын геометриялық дене.</p>
+
+                    <h6><b>Цилиндр элементтері:</b></h6>
+                    <ul>
+                        <li><b>r</b> — шеңбер радиусы</li>
+                        <li><b>h</b> — биіктігі</li>
+                        <li><b>Диаметрі:</b> d = 2r</li>
+                        <li><b>Негізгі шеңбер ауданы:</b> S₀ = πr²</li>
+                    </ul>
+
+                    <h6><b>Формулалар:</b></h6>
+                    <div class="formula">Бүйір беті: S₍бок₎ = 2πrh</div>
+                    <div class="formula">Толық беті: S₍полн₎ = 2πr(r + h)</div>
+                    <div class="formula">Көлемі: V = πr²h</div>
+
+                    <p>Цилиндр техникада, өндірісте, құрылыс инженериясында, құбырларда,
+                        гидравликалық жүйелерде және тіпті күнделікті тұрмыста жиі кездеседі.</p>
+                </div>
+            </div>
+
+            <!-- TASK 1 -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-light">
+                    <h6 class="my-1">Есеп 1</h6>
+                </div>
+                <div class="card-body">
+                    <p>Цилиндр радиусы <b>r = 4 см</b>, биіктігі <b>10 см</b>.
+                        Көлемін тап: <b>V = πr²h</b></p>
+                    <input type="number" id="answer1" class="form-control d-inline-block mt-2" placeholder="Жауап">
+                    <button class="btn btn-info mt-2 text-white" onclick="check1()">Тексеру</button>
+                    <div id="result1" class="mt-2 fw-bold"></div>
+                </div>
+            </div>
+
+            <!-- TASK 2 -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-light">
+                    <h6 class="my-1">Есеп 2</h6>
+                </div>
+                <div class="card-body">
+                    <p>Цилиндр радиусы <b>3 см</b>, биіктігі <b>5 см</b>.
+                        Бүйір бетінің ауданын тап: <b>S = 2πrh</b></p>
+                    <input type="number" id="answer2" class="form-control d-inline-block mt-2" placeholder="Жауап">
+                    <button class="btn btn-info mt-2 text-white" onclick="check2()">Тексеру</button>
+                    <div id="result2" class="mt-2 fw-bold"></div>
+                </div>
+            </div>
+
+            <!-- TASK 3 -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-light">
+                    <h6 class="my-1">Есеп 3</h6>
+                </div>
+                <div class="card-body">
+                    <p>Цилиндр радиусы <b>6 см</b>, биіктігі <b>8 см</b>.
+                        Толық бетінің ауданын тап: <b>S = 2πr(r + h)</b></p>
+                    <input type="number" id="answer3" class="form-control d-inline-block mt-2" placeholder="Жауап">
+                    <button class="btn btn-info mt-2 text-white" onclick="check3()">Тексеру</button>
+                    <div id="result3" class="mt-2 fw-bold"></div>
+                </div>
+            </div>
+
+            <!-- TASK 4 -->
+            <div class="card shadow mb-4">
+                <div class="card-header bg-light">
+                    <h6 class="my-1">Есеп 4</h6>
+                </div>
+                <div class="card-body">
+                    <p>Цилиндрдің көлемі <b>V = 314π см³</b>.
+                        Радиусы <b>r = 2</b> болса, биіктігін тап.</p>
+                    <input type="number" id="answer4" class="form-control d-inline-block mt-2" placeholder="Жауап (h)">
+                    <button class="btn btn-info mt-2 text-white" onclick="check4()">Тексеру</button>
+                    <div id="result4" class="mt-2 fw-bold"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---- THREE.JS ----
+    let scene = new THREE.Scene();
+    let camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
+    let renderer = new THREE.WebGLRenderer({ antialias: true });
+
+    const viewer = document.getElementById("viewer");
+    renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+    viewer.appendChild(renderer.domElement);
+
+    // Cylinder with new color
+    let geometry = new THREE.CylinderGeometry(2, 2, 5, 64);
+    let material = new THREE.MeshStandardMaterial({
+        color: 0x6bd5c3,
+        metalness: 0.4,
+        roughness: 0.25
+    });
+    let cylinder = new THREE.Mesh(geometry, material);
+    scene.add(cylinder);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+
+    let light = new THREE.PointLight(0xffffff, 1.2);
+    light.position.set(10, 10, 10);
+    scene.add(light);
+
+    camera.position.set(8, 8, 8);
+
+    // Full-axis rotation controls
+    let controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableRotate = true;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+
+    function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+        renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+        camera.aspect = viewer.clientWidth / viewer.clientHeight;
+        camera.updateProjectionMatrix();
+    });
+
+    // ---- TASK CHECKERS ----
+    function check1() {
+        let val = Number(document.getElementById("answer1").value);
+        let correct = 160 * Math.PI;
+        showResult(val, correct, "result1");
+    }
+
+    function check2() {
+        let val = Number(document.getElementById("answer2").value);
+        let correct = 30 * Math.PI;
+        showResult(val, correct, "result2");
+    }
+
+    function check3() {
+        let val = Number(document.getElementById("answer3").value);
+        let correct = 2 * Math.PI * 6 * (6 + 8);
+        showResult(val, correct, "result3");
+    }
+
+    function check4() {
+        let val = Number(document.getElementById("answer4").value);
+        let correct = 314 * Math.PI / (Math.PI * 4); // V = πr²h → h = V / (πr²)
+        showResult(val, correct, "result4");
+    }
+
+    function showResult(val, correct, id) {
+        let el = document.getElementById(id);
+        if (Math.abs(val - correct) < 1) {
+            el.innerHTML = "✔ Дұрыс!";
+            el.style.color = "green";
+        } else {
+            el.innerHTML = "✘ Қате. Дұрыс жауап: " + correct.toFixed(2);
+            el.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
